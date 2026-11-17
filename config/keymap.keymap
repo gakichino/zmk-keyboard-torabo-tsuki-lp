@@ -52,13 +52,13 @@
 
         mac_onsei {
             bindings = <&kp LEFT_CONTROL>;
-            key-positions = <5 6>;
+            key-positions = <18 19>;
             layers = <0>;
         };
 
         win_onsei {
             bindings = <&kp LG(H)>;
-            key-positions = <5 6>;
+            key-positions = <18 19>;
             layers = <1>;
         };
 
@@ -80,6 +80,18 @@
             layers = <0 1>;
         };
 
+        to_jp {
+            bindings = <&kp LANG1>;
+            key-positions = <3 4>;
+            layers = <0 1>;
+        };
+
+        to_en {
+            bindings = <&kp LANG2>;
+            key-positions = <5 6>;
+            layers = <0 1>;
+        };
+
         mb1 {
             bindings = <&mkp MB1>;
             key-positions = <3 13>;
@@ -93,6 +105,20 @@
         mb3 {
             bindings = <&mkp MB3>;
             key-positions = <1 11>;
+        };
+        mb1_right {
+            bindings = <&mkp MB1>;
+            key-positions = <6 16>;
+        };
+
+        mb2_right {
+            bindings = <&mkp MB2>;
+            key-positions = <7 17>;
+        };
+
+        mb3_right {
+            bindings = <&mkp MB3>;
+            key-positions = <8 18>;
         };
     };
 
