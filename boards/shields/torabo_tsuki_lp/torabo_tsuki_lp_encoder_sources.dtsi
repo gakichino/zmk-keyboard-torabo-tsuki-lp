@@ -6,12 +6,32 @@
         #binding-cells = <0>;
     };
 
+#if defined(TORABO_TSUKI_LP_DYNAMIC_HIRES_DIAL_SETTINGS)
+    hires_dial_source: hires_dial_source {
+        compatible = "sekigon,hires-dial-source";
+        source-name = "hires-dial";
+        label = "HIRES Dial";
+        sensor = <&dynamic_hires_dial_sensor>;
+        sensor-index = <0>;
+        input-unit = "microdegree";
+#if defined(TORABO_TSUKI_LP_HIRES_DIAL_RIGHT)
+        target-role = "keyboard-right";
+#else
+        target-role = "keyboard-left";
+#endif
+    };
+#endif
+
     pointer_encoder_x: pointer_encoder_x {
         compatible = "sekigon,dynamic-encoder-source";
         source-name = "pointer-x";
         label = "Pointer X";
         sensor = <&pointer_encoder_sensor_x>;
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+        sensor-index = <1>;
+#else
         sensor-index = <0>;
+#endif
         input-mode = "tick";
         target-role = "keyboard-left";
     };
@@ -21,23 +41,12 @@
         source-name = "pointer-y";
         label = "Pointer Y";
         sensor = <&pointer_encoder_sensor_y>;
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+        sensor-index = <2>;
+#else
         sensor-index = <1>;
+#endif
         input-mode = "tick";
         target-role = "keyboard-left";
     };
-#if defined(TORABO_TSUKI_LP_DYNAMIC_HIRES_DIAL_SETTINGS)
-    hires_dial_source: hires_dial_source {
-        compatible = "sekigon,hires-dial-source";
-        source-name = "hires-dial";
-        label = "HIRES Dial";
-        sensor = <&dynamic_hires_dial_sensor>;
-        sensor-index = <2>;
-        input-unit = "microdegree";
-#if defined(TORABO_TSUKI_LP_HIRES_DIAL_RIGHT)
-        target-role = "keyboard-right";
-#else
-        target-role = "keyboard-left";
-#endif
-    };
-#endif
 };

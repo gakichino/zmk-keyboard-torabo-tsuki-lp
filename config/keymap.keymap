@@ -249,32 +249,28 @@
 };
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-&none {
-    #sensor-binding-cells = <0>;
-};
-
-/* pointer X/Y sensor 枠のあとに dial が来るため、先頭2つは &none */
+/* dial が sensor index 0。pointer X/Y は 1/2 */
 &{/keymap/mac_default} {
-    sensor-bindings = <&none &none &hires_dial_scroll 10 1>;
+    sensor-bindings = <&hires_dial_scroll 10 1>;
 };
 
 &{/keymap/win_default} {
-    sensor-bindings = <&none &none &hires_dial_scroll 10 1>;
+    sensor-bindings = <&hires_dial_scroll 10 1>;
 };
 
 &{/keymap/numbers_arrows} {
-    sensor-bindings = <&none &none &hires_dial_encoder C_VOL_UP C_VOL_DN>;
+    sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>;
 };
 
 &{/keymap/symbols} {
-    sensor-bindings = <&none &none &hires_dial_encoder C_VOL_UP C_VOL_DN>;
+    sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>;
 };
 
 &{/keymap/mac_bt_shortcuts} {
-    sensor-bindings = <&none &none &hires_dial_encoder LG(EQUAL) LG(MINUS)>;
+    sensor-bindings = <&hires_dial_encoder LG(EQUAL) LG(MINUS)>;
 };
 
 &{/keymap/win_bt_shortcuts} {
-    sensor-bindings = <&none &none &hires_dial_encoder LC(EQUAL) LC(MINUS)>;
+    sensor-bindings = <&hires_dial_encoder LC(EQUAL) LC(MINUS)>;
 };
 #endif
