@@ -1,0 +1,42 @@
+#include <dt-bindings/zmk/input_transform.h>
+#include <input/processors.dtsi>
+
+/{
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        pointing_device_trackball_left_split: pointing_device_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+    pointing_device_trackball_left_split_listener: pointing_device_trackball_left_split_listener {
+        compatible = "zmk,input-listener";
+        device = <&pointing_device_trackball_left_split>;
+        status = "okay";
+        input-processors =
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_temp_layer 7 5000>,
+            <&zip_mouse_gesture>,
+            <&dynamic_processor_left>;
+
+        scroller {
+            layers = <2>;
+            input-processors =
+                <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
+                <&zip_scroll_scaler 1 16>;
+        };
+
+        win_gesture {
+            layers = <1>;
+            input-processors =
+                <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                <&zip_temp_layer 7 5000>,
+                <&zip_mouse_gesture_win>,
+                <&dynamic_processor_left>;
+        };
+    };
+};
