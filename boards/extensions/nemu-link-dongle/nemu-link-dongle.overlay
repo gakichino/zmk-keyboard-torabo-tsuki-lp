@@ -7,7 +7,7 @@
 
 / {
     chosen {
-        zmk,physical-layout = &physical_layout_l;
+        zmk,physical-layout = &physical_layout_s;
     };
 
     nemu_link {
