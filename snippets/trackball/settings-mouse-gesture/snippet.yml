@@ -1,0 +1,4 @@
+name: settings-mouse-gesture
+append:
+  EXTRA_DTC_OVERLAY_FILE: settings-mouse-gesture.overlay
+  EXTRA_CONF_FILE: settings-mouse-gesture.conf

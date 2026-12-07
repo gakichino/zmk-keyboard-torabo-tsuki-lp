@@ -28,6 +28,7 @@ DongleとBLE centralで共通です。受信先はbuild targetで決まります
 | 右側の入力を受信 (`reg = <1>`) | `input-path-trackball-receive-from-right` |
 | ポインタ処理設定 | `settings-trackball-left` / `settings-trackball-right` |
 | PAW3222 sensor設定 | `settings-paw3222-left` / `settings-paw3222-right` |
+| mouse-gesture 設定 | `settings-mouse-gesture`（`input-path-trackball-local-left` / `receive-from-left` と組み合わせる） |
 
 ## Trackpad / Trackpad Mini
 

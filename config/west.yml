@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: sekigon-gonnoc
       url-base: https://github.com/sekigon-gonnoc
+    - name: kot149
+      url-base: https://github.com/kot149
   projects:
     - name: zmk
       url: https://github.com/sekigon-gonnoc/zmk
@@ -51,5 +53,8 @@ manifest:
       revision: dynamic-setting
     - name: zmk-driver-nemu-link-mic
       remote: sekigon-gonnoc
+    - name: zmk-mouse-gesture
+      remote: kot149
+      revision: v1
   self:
     path: config
